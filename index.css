@@ -1,0 +1,21 @@
+spring.application.name=SmartCityBackend
+
+# Database connection (H2 for local demo)
+spring.datasource.url=jdbc:h2:mem:smartcity_db;DB_CLOSE_DELAY=-1
+spring.datasource.username=sa
+spring.datasource.password=
+spring.datasource.driver-class-name=org.h2.Driver
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# JPA properties
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+# spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+
+# Server config
+server.port=8080
+
+# JWT Configuration
+jwt.secret=5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437
+jwt.expiration=86400000

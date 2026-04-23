@@ -1,0 +1,54 @@
+package com.smartcity.backend.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "issues")
+public class Issue {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String title;
+    
+    @Column(columnDefinition = "TEXT")
+    private String description;
+    
+    private String category; // e.g. "Pothole", "Garbage", "Streetlight"
+    
+    private Double lat;
+    private Double lng;
+    private String locationAddress;
+    
+    private String imageUrl;
+    
+    @Enumerated(EnumType.STRING)
+    private IssueStatus status = IssueStatus.OPEN;
+    
+    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime updatedAt = LocalDateTime.now();
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @OneToMany(mappedBy = "issue", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnoreProperties("issue")
+    private List<Comment> comments;
+
+    @PreUpdate
+    public void setLastUpdate() {
+        this.updatedAt = LocalDateTime.now();
+    }
+}
